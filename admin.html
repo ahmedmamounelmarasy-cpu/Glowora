@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glowora Beauty | لوحة الإدارة</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .admin-hero {
+            min-height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--black-elegant) 0%, var(--black-light) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .admin-hero-content {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .admin-hero h1 {
+            color: var(--white);
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .admin-hero p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.2rem;
+        }
+        
+        .admin-section {
+            padding: 80px 0;
+            background: var(--white);
+        }
+        
+        .admin-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+        }
+        
+        .admin-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--nude-dark);
+        }
+        
+        .admin-card-title {
+            font-size: 1.8rem;
+            color: var(--black-elegant);
+            font-weight: 800;
+        }
+        
+        .admin-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn-outline-light {
+            background: transparent;
+            color: var(--black-elegant);
+            border: 2px solid var(--black-elegant);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .btn-outline-light:hover {
+            background: var(--black-elegant);
+            color: var(--white);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: var(--white);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+            box-shadow: 0 10px 30px rgba(231,76,60,0.3);
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(231,76,60,0.4);
+        }
+        
+        .btn-next-status {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .btn-next-status:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .progress-tracker {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: var(--gray-light);
+            border-radius: 15px;
+            position: relative;
+        }
+        
+        .progress-line {
+            position: absolute;
+            top: 45px;
+            right: 60px;
+            left: 60px;
+            height: 4px;
+            background: #e0e0e0;
+            z-index: 1;
+        }
+        
+        .progress-line-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--gold-accent), var(--pink-soft));
+            transition: width 0.5s ease;
+        }
+        
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            z-index: 2;
+            flex: 1;
+        }
+        
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #999;
+            transition: all 0.3s ease;
+        }
+        
+        .step-circle.completed {
+            background: linear-gradient(135deg, var(--gold-accent), var(--pink-soft));
+            color: var(--white);
+            box-shadow: 0 5px 15px rgba(212,175,55,0.4);
+        }
+        
+        .step-circle.current {
+            background: linear-gradient(135deg, var(--gold-accent), var(--pink-soft));
+            color: var(--white);
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 0 10px rgba(212,175,55,0.2);
+        }
+        
+        .step-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #666;
+            text-align: center;
+        }
+        
+        .step-label.current {
+            color: var(--black-elegant);
+        }
+        
+        .step-label.completed {
+            color: var(--gold-accent);
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .custom-confirm-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 100000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            animation: fadeInOverlay 0.3s ease;
+        }
+        
+        .custom-confirm-overlay.active {
+            display: flex;
+        }
+        
+        .custom-confirm-modal {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            animation: slideUpModal 0.3s ease;
+            text-align: center;
+        }
+        
+        .confirm-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .confirm-icon.warning {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+        }
+        
+        .confirm-icon.danger {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+        }
+        
+        .confirm-icon.success {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+        }
+        
+        .confirm-message {
+            font-size: 1.3rem;
+            color: var(--black-elegant);
+            font-weight: 700;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .confirm-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .confirm-btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .confirm-btn.cancel {
+            background: var(--gray-light);
+            color: var(--black-elegant);
+        }
+        
+        .confirm-btn.cancel:hover {
+            background: #d0d0d0;
+            transform: translateY(-2px);
+        }
+        
+        .confirm-btn.confirm {
+            background: linear-gradient(135deg, var(--gold-accent), var(--pink-soft));
+            color: white;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+        
+        .confirm-btn.confirm:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+        
+        .confirm-btn.confirm-danger {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(231, 76, 60, 0.3);
+        }
+        
+        .confirm-btn.confirm-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(231, 76, 60, 0.4);
+        }
+        
+        @keyframes fadeInOverlay {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUpModal {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .password-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--pink-soft) 0%, var(--nude-beige) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+        
+        .password-card {
+            background: var(--white);
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        .password-card i {
+            font-size: 4rem;
+            color: var(--gold-accent);
+            margin-bottom: 20px;
+        }
+        
+        .password-card h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--black-elegant);
+            margin-bottom: 10px;
+        }
+        
+        .password-card p {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+        
+        .password-input {
+            width: 100%;
+            padding: 20px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border: 2px solid var(--gray-light);
+            border-radius: 15px;
+            text-align: center;
+            font-family: 'Cairo', sans-serif;
+            margin-bottom: 20px;
+            letter-spacing: 10px;
+            color: var(--gold-accent);
+            background: #fff9e6;
+        }
+        
+        .password-input:focus {
+            outline: none;
+            border-color: var(--gold-accent);
+        }
+        
+        .password-error {
+            color: #e74c3c;
+            margin-bottom: 15px;
+            display: none;
+        }
+        
+        #admin-content {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .admin-hero h1 {
+                font-size: 2rem;
+            }
+
+            .admin-hero p {
+                font-size: 1rem;
+            }
+
+            .admin-card {
+                padding: 25px;
+            }
+
+            .admin-card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .admin-actions {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+
+            .btn-outline-light, .btn-danger {
+                flex: 1;
+                min-width: 140px;
+                text-align: center;
+            }
+
+            .progress-tracker {
+                padding: 15px;
+            }
+
+            .progress-step {
+                gap: 5px;
+            }
+
+            .step-circle {
+                width: 35px;
+                height: 35px;
+                font-size: 0.9rem;
+            }
+
+            .step-label {
+                font-size: 0.75rem;
+            }
+
+            .password-card {
+                padding: 35px 25px;
+            }
+
+            .password-card i {
+                font-size: 3rem;
+            }
+
+            .password-card h2 {
+                font-size: 1.5rem;
+            }
+
+            .order-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .order-customer-info {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .navbar .container {
+                flex-wrap: wrap;
+                padding: 15px;
+            }
+
+            .nav-left {
+                order: 2;
+                width: 100%;
+                justify-content: center;
+                margin-top: 10px;
+            }
+
+            .logo {
+                order: 1;
+            }
+
+            .nav-right {
+                order: 3;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .admin-hero h1 {
+                font-size: 1.7rem;
+            }
+
+            .admin-card {
+                padding: 20px;
+            }
+
+            .admin-card-title {
+                font-size: 1.4rem;
+            }
+
+            .password-input {
+                font-size: 1.3rem;
+                letter-spacing: 5px;
+            }
+
+            .progress-tracker {
+                padding: 12px;
+            }
+
+            .step-circle {
+                width: 32px;
+                height: 32px;
+            }
+
+            .step-label {
+                font-size: 0.7rem;
+            }
+
+            .progress-line {
+                right: 45px;
+                left: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="password-modal" id="passwordModal">
+        <div class="password-card">
+            <i class="fas fa-shield-alt"></i>
+            <h2>لوحة الإدارة</h2>
+            <p>يرجى إدخال كلمة السر</p>
+            <input type="text" id="passwordInput" class="password-input" placeholder="">
+            <p class="password-error" id="passwordError">كلمة السر غير صحيحة!</p>
+            <button class="btn btn-primary btn-full" id="passwordSubmit">
+                <span style="font-size: 1.3rem; font-weight: 800;">الدخول</span>
+            </button>
+        </div>
+    </div>
+    
+    <div id="admin-content">
+        <div class="loading-screen" id="loadingScreen">
+            <div class="loading-logo">
+                <i class="fas fa-sparkles"></i>
+                <h1>Glowora</h1>
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="announcement-bar">
+            <p><i class="fas fa-gift"></i> لوحة إدارة Glowora Beauty <i class="fas fa-gift"></i></p>
+        </div>
+        
+        <nav class="navbar" id="navbar">
+            <div class="container">
+                <div class="nav-left">
+                    <ul class="nav-links" style="display: flex; gap: 35px;">
+                        <li><a href="index.html" class="active">العودة للموقع</a></li>
+                    </ul>
+                </div>
+                <div class="logo">
+                    <a href="index.html">
+                        <i class="fas fa-sparkles"></i>
+                        <span>Glowora</span>
+                    </a>
+                </div>
+                <div class="nav-right">
+                    <span style="font-weight:700; color:var(--gold-accent); display:flex; align-items:center; gap:10px;">
+                        <i class="fas fa-shield-alt"></i> لوحة الإدارة
+                    </span>
+                </div>
+            </div>
+        </nav>
+        
+        <section class="admin-hero">
+            <div class="admin-hero-content">
+                <h1 class="playfair gradient-text" style="color:var(--gold-accent)!important; -webkit-text-fill-color: var(--gold-accent)!important;">
+                    <i class="fas fa-crown"></i> لوحة التحكم
+                </h1>
+                <p>إدارة الطلبات ومراقبة جميع العمليات</p>
+            </div>
+        </section>
+        
+        <section class="admin-section">
+            <div class="container">
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <div style="display:flex; align-items:center; gap:15px;">
+                            <i class="fas fa-shopping-cart" style="font-size:2rem; color:var(--gold-accent);"></i>
+                            <h2 class="admin-card-title">الطلبات <span id="orderCount" style="font-size:1rem; color:var(--gray); font-weight:600;">(0)</span></h2>
+                        </div>
+                        <div class="admin-actions">
+                            <button class="btn-outline-light" id="refreshBtn">
+                                <i class="fas fa-sync-alt"></i> تحديث
+                            </button>
+                            <button class="btn-danger" id="clearBtn">
+                                <i class="fas fa-trash"></i> مسح جميع الطلبات
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="ordersContainer">
+                        <div class="empty-orders" style="padding:40px 20px;">
+                            <i class="fas fa-box-open" style="font-size:4rem; color:var(--gray-light); margin-bottom:20px;"></i>
+                            <h3 style="color:var(--black-elegant); margin-bottom:10px;">لا توجد طلبات بعد</h3>
+                            <p style="color:var(--gray);">سيتم عرض الطلبات هنا فور إجرائها</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="logo">
+                            <i class="fas fa-sparkles"></i>
+                            <span>Glowora</span>
+                        </div>
+                        <p>نؤمن بأن كل امرأة تستحق أن تتألق بثقتها وجمالها الطبيعي.</p>
+                    </div>
+                    <div class="footer-links">
+                        <h4>روابط سريعة</h4>
+                        <ul>
+                            <li><a href="index.html">الصفحة الرئيسية</a></li>
+                            <li><a href="index.html#shop">التسوق</a></li>
+                            <li><a href="index.html#about">عن Glowora</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 Glowora Beauty | جميع الحقوق محفوظة</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <div class="custom-confirm-overlay" id="customConfirmOverlay">
+        <div class="custom-confirm-modal">
+            <div class="confirm-icon" id="confirmIcon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="confirm-message" id="confirmMessage"></div>
+            <div class="confirm-buttons">
+                <button class="confirm-btn cancel" id="confirmCancelBtn">إلغاء</button>
+                <button class="confirm-btn confirm" id="confirmOkBtn">تأكيد</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let orders = [];
+        
+        const statusFlow = [
+            { value: 'pending', label: 'قيد الانتظار', class: 'status-pending', btnColor: '#f39c12' },
+            { value: 'processing', label: 'تجهيز الطلب', class: 'status-processing', btnColor: '#3498db' },
+            { value: 'out-for-delivery', label: 'خرج للتوصيل', class: 'status-out-for-delivery', btnColor: '#9b59b6' },
+            { value: 'delivered', label: 'تم التسليم', class: 'status-delivered', btnColor: '#27ae60' }
+        ];
+        
+        let confirmCallback = null;
+        const ADMIN_PASSWORD = '159';
+        
+        function checkPassword() {
+            const savedAuth = localStorage.getItem('glowora_admin_auth');
+            return savedAuth === 'true';
+        }
+        
+        function showPasswordModal() {
+            document.getElementById('passwordModal').style.display = 'flex';
+            document.getElementById('admin-content').style.display = 'none';
+        }
+        
+        function hidePasswordModal() {
+            document.getElementById('passwordModal').style.display = 'none';
+            document.getElementById('admin-content').style.display = 'block';
+        }
+        
+        document.getElementById('passwordSubmit').addEventListener('click', function() {
+            const input = document.getElementById('passwordInput').value;
+            if (input === ADMIN_PASSWORD) {
+                localStorage.setItem('glowora_admin_auth', 'true');
+                hidePasswordModal();
+                initializeAdmin();
+            } else {
+                document.getElementById('passwordError').style.display = 'block';
+            }
+        });
+        
+        document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('passwordSubmit').click();
+            }
+        });
+        
+        function initializeAdmin() {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 1000);
+            
+            loadOrders();
+            renderOrders();
+            
+            document.getElementById('refreshBtn').addEventListener('click', () => {
+                loadOrders();
+                renderOrders();
+                showNotification('تم التحديث بنجاح!');
+            });
+            
+            document.getElementById('clearBtn').addEventListener('click', () => {
+                showCustomConfirm({
+                    type: 'danger',
+                    message: 'هل أنت متأكد من مسح جميع الطلبات؟',
+                    confirmText: 'مسح الكل',
+                    onConfirm: () => {
+                        orders = [];
+                        localStorage.setItem('glowora_orders', JSON.stringify(orders));
+                        renderOrders();
+                        showNotification('تم مسح جميع الطلبات بنجاح!');
+                    }
+                });
+            });
+            
+            document.getElementById('confirmCancelBtn').addEventListener('click', hideCustomConfirm);
+            document.getElementById('confirmOkBtn').addEventListener('click', () => {
+                if (confirmCallback) confirmCallback();
+                hideCustomConfirm();
+            });
+            document.getElementById('customConfirmOverlay').addEventListener('click', (e) => {
+                if (e.target === e.currentTarget) hideCustomConfirm();
+            });
+        }
+        
+        function showCustomConfirm({ type = 'warning', message, confirmText = 'تأكيد', danger = false, onConfirm }) {
+            confirmCallback = onConfirm;
+            const modal = document.getElementById('customConfirmOverlay');
+            const icon = document.getElementById('confirmIcon');
+            const msg = document.getElementById('confirmMessage');
+            const confirmBtn = document.getElementById('confirmOkBtn');
+            
+            msg.textContent = message;
+            confirmBtn.textContent = confirmText;
+            
+            icon.className = 'confirm-icon ' + type;
+            
+            if (type === 'danger') {
+                icon.innerHTML = '<i class="fas fa-trash-alt"></i>';
+                confirmBtn.classList.add('confirm-danger');
+                confirmBtn.classList.remove('confirm');
+            } else if (type === 'success') {
+                icon.innerHTML = '<i class="fas fa-check"></i>';
+                confirmBtn.classList.add('confirm');
+                confirmBtn.classList.remove('confirm-danger');
+            } else {
+                icon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+                confirmBtn.classList.add('confirm');
+                confirmBtn.classList.remove('confirm-danger');
+            }
+            
+            modal.classList.add('active');
+        }
+        
+        function hideCustomConfirm() {
+            document.getElementById('customConfirmOverlay').classList.remove('active');
+            confirmCallback = null;
+        }
+        
+        function loadOrders() {
+            const savedOrders = localStorage.getItem('glowora_orders');
+            if (savedOrders) {
+                orders = JSON.parse(savedOrders);
+                orders = orders.map(order => ({
+                    ...order,
+                    status: order.status || 'pending'
+                }));
+            }
+        }
+        
+        function getCurrentStatusIndex(status) {
+            return statusFlow.findIndex(s => s.value === status);
+        }
+        
+        function getNextStatus(currentStatus) {
+            const currentIndex = getCurrentStatusIndex(currentStatus);
+            if (currentIndex < statusFlow.length - 1) {
+                return statusFlow[currentIndex + 1];
+            }
+            return null;
+        }
+        
+        function renderProgressTracker(order) {
+            const currentIndex = getCurrentStatusIndex(order.status);
+            const progressWidth = (currentIndex / (statusFlow.length - 1)) * 100;
+            
+            let stepsHTML = statusFlow.map((step, index) => {
+                let circleClass = '';
+                let labelClass = '';
+                let icon = `<span>${index + 1}</span>`;
+                
+                if (index < currentIndex) {
+                    circleClass = 'completed';
+                    labelClass = 'completed';
+                    icon = '<i class="fas fa-check"></i>';
+                } else if (index === currentIndex) {
+                    circleClass = 'current';
+                    labelClass = 'current';
+                }
+                
+                return `
+                    <div class="progress-step">
+                        <div class="step-circle ${circleClass}">${icon}</div>
+                        <div class="step-label ${labelClass}">${step.label}</div>
+                    </div>
+                `;
+            }).join('');
+            
+            return `
+                <div class="progress-tracker">
+                    <div class="progress-line">
+                        <div class="progress-line-fill" style="width: ${progressWidth}%;"></div>
+                    </div>
+                    ${stepsHTML}
+                </div>
+            `;
+        }
+        
+        function renderOrders() {
+            const container = document.getElementById('ordersContainer');
+            const countSpan = document.getElementById('orderCount');
+            
+            countSpan.textContent = `(${orders.length})`;
+            
+            if (orders.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-orders" style="padding:40px 20px;">
+                        <i class="fas fa-box-open" style="font-size:4rem; color:var(--gray-light); margin-bottom:20px;"></i>
+                        <h3 style="color:var(--black-elegant); margin-bottom:10px;">لا توجد طلبات بعد</h3>
+                        <p style="color:var(--gray);">سيتم عرض الطلبات هنا فور إجرائها</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = orders.map((order, index) => {
+                let paymentIcon = 'fa-money-bill-wave';
+                let paymentLabel = 'الدفع عند الاستلام';
+                if (order.paymentMethod === 'card') {
+                    paymentIcon = 'fa-credit-card';
+                    paymentLabel = 'بطاقة ائتمان / خصم';
+                } else if (order.paymentMethod === 'wallet') {
+                    paymentIcon = 'fa-wallet';
+                    paymentLabel = 'محفظة إلكترونية';
+                }
+                
+                const currentStatus = statusFlow.find(s => s.value === order.status) || statusFlow[0];
+                const nextStatus = getNextStatus(order.status);
+                
+                return `
+                    <div class="order-item" style="margin-bottom:25px;">
+                        <div class="order-header">
+                            <div style="display:flex; align-items:center; gap:15px;">
+                                <div class="order-number">${order.id}</div>
+                                <span class="status-badge ${currentStatus.class}">${currentStatus.label}</span>
+                            </div>
+                            <div style="display:flex; gap:10px; align-items:center;">
+                                <div class="order-date">${order.date}</div>
+                                <button class="cart-item-remove" onclick="deleteOrder(${index})" title="حذف الطلب" style="font-size:1.1rem;">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        ${renderProgressTracker(order)}
+                        
+                        ${nextStatus ? `
+                            <div style="text-align: center; margin-bottom: 20px;">
+                                <button class="btn-next-status" onclick="moveToNextStatus(${index})" style="background: ${nextStatus.btnColor}; color: white;">
+                                    <i class="fas fa-arrow-left"></i>
+                                    الانتقال لـ "${nextStatus.label}"
+                                </button>
+                            </div>
+                        ` : `
+                            <div style="text-align: center; margin-bottom: 20px; color: #27ae60; font-weight: 700;">
+                                <i class="fas fa-check-circle"></i> تم الانتهاء من الطلب!
+                            </div>
+                        `}
+                        
+                        <div class="order-customer-info">
+                            <div><i class="fas fa-user"></i> ${order.customer.name}</div>
+                            <div><i class="fas fa-phone"></i> ${order.customer.phone}</div>
+                            <div><i class="fas fa-map-marker-alt"></i> ${order.customer.address}</div>
+                        </div>
+                        <div class="order-items">
+                            <h4>المنتجات</h4>
+                            ${order.items.map(item => `
+                                <div class="order-product-item">
+                                    <div class="order-product-icon">
+                                        <i class="fas ${item.icon}"></i>
+                                    </div>
+                                    <div class="order-product-details">
+                                        <div class="order-product-name">${item.name}</div>
+                                        <div class="order-product-qty-price">
+                                            <span>× ${item.quantity}</span>
+                                            <span>${item.price} ج.م</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="order-footer">
+                            <div class="order-payment-method">
+                                <i class="fas ${paymentIcon}"></i>
+                                <span>${paymentLabel}</span>
+                            </div>
+                            <div class="order-total">${order.total} ج.م</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function deleteOrder(index) {
+            showCustomConfirm({
+                type: 'danger',
+                message: 'هل أنت متأكد من حذف هذا الطلب؟',
+                confirmText: 'حذف الطلب',
+                onConfirm: () => {
+                    orders.splice(index, 1);
+                    localStorage.setItem('glowora_orders', JSON.stringify(orders));
+                    renderOrders();
+                    showNotification('تم حذف الطلب بنجاح!');
+                }
+            });
+        }
+        
+        function moveToNextStatus(index) {
+            const order = orders[index];
+            const nextStatus = getNextStatus(order.status);
+            
+            if (nextStatus) {
+                showCustomConfirm({
+                    type: 'warning',
+                    message: `هل تريد تحديث الحالة لـ "${nextStatus.label}"؟`,
+                    confirmText: 'تحديث الحالة',
+                    onConfirm: () => {
+                        orders[index].status = nextStatus.value;
+                        localStorage.setItem('glowora_orders', JSON.stringify(orders));
+                        renderOrders();
+                        showNotification(`تم تحديث الحالة لـ "${nextStatus.label}" بنجاح!`);
+                    }
+                });
+            }
+        }
+        
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 30px;
+                background: linear-gradient(135deg, #D4AF37 0%, #C9A22E 100%);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 15px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                z-index: 10000;
+                font-weight: 700;
+                animation: slideInLeft 0.3s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease forwards';
+                setTimeout(() => notification.remove(), 300);
+            }, 2500);
+        }
+        
+        if (checkPassword()) {
+            hidePasswordModal();
+            initializeAdmin();
+        } else {
+            showPasswordModal();
+        }
+    </script>
+</body>
+</html>

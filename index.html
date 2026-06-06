@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glowora Beauty | جمالك يتألق</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-logo">
+            <i class="fas fa-sparkles"></i>
+            <h1>Glowora</h1>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="announcement-bar">
+        <p><i class="fas fa-gift"></i> توصيل مجاني للطلبات فوق 500 ج.م <i class="fas fa-gift"></i></p>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="active">الرئيسية</a></li>
+                    <li><a href="#shop">التسوق</a></li>
+                    <li><a href="#" id="orderHistoryLink">تاريخ الطلبات</a></li>
+                    <li><a href="#about">عن Glowora</a></li>
+                    <li><a href="#contact">تواصل معنا</a></li>
+                </ul>
+            </div>
+            <div class="logo">
+                <a href="#home">
+                    <i class="fas fa-sparkles"></i>
+                    <span>Glowora</span>
+                </a>
+            </div>
+            <div class="nav-right">
+                <button class="search-btn" id="searchBtn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="wishlist-btn" id="wishlistBtn">
+                    <i class="far fa-heart"></i>
+                    <span class="wishlist-count" id="wishlistCount">0</span>
+                </button>
+                <button class="cart-btn" id="cartBtn">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="search-modal" id="searchModal">
+        <div class="search-container">
+            <button class="search-close" id="searchClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <input type="text" id="searchInput" placeholder="ابحث عن منتجك المفضل..." class="search-input">
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <p class="hero-subtitle fade-in">تجربة جمال فاخرة</p>
+                <h1 class="hero-title fade-in-delay-1">
+                    <span class="playfair">جمالك</span>
+                    <br>
+                    <span class="gradient-text">يتألق</span>
+                </h1>
+                <p class="hero-desc fade-in-delay-2">منتجات مكياج فاخرة مصممة لتظهر جمالك الطبيعي وتمنحك الثقة الكاملة</p>
+                <div class="hero-actions fade-in-delay-3">
+                    <a href="#shop" class="btn btn-primary">
+                        <span>تسوقي الآن</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                    <a href="#about" class="btn btn-secondary">
+                        <span>اقرأي المزيد</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-truck"></i>
+                    <h4>توصيل سريع</h4>
+                    <p>توصيل لأي مكان في أقل من 48 ساعة</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>جودة مضمونة</h4>
+                    <p>منتجات أصلية ومضمونة 100%</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-exchange-alt"></i>
+                    <h4>إرجاع سهل</h4>
+                    <p>إرجاع خلال 14 يوم بدون أي عوائق</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-headset"></i>
+                    <h4>دعم 24/7</h4>
+                    <p>دردشة مباشرة وواتساب</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">تصفحي حسب الفئة</p>
+                <h2 class="section-title playfair">فئاتنا المميزة</h2>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon" style="background: linear-gradient(135deg, #F7B6C8 0%, #E89AB1 100%);">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>أحمر الشفاه</h3>
+                    <p>ألوان غنية ودائمة</p>
+                    <a href="#shop" class="category-link">تسوقي <i class="fas fa-arrow-left"></i></a>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon" style="background: linear-gradient(135deg, #F5E6E0 0%, #E8D5CE 100%);">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h3>كريم أساس</h3>
+                    <p>إطلالة طبيعية مثالية</p>
+                    <a href="#shop" class="category-link">تسوقي <i class="fas fa-arrow-left"></i></a>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon" style="background: linear-gradient(135deg, #D4AF37 0%, #C9A22E 100%);">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>أظلال العيون</h3>
+                    <p>لوحات مذهلة ومتعددة</p>
+                    <a href="#shop" class="category-link">تسوقي <i class="fas fa-arrow-left"></i></a>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon" style="background: linear-gradient(135deg, #1C1C1C 0%, #2D2D2D 100%);">
+                        <i class="fas fa-eye-dropper"></i>
+                    </div>
+                    <h3>ماسكارا</h3>
+                    <p>رموش كثيفة وطويلة</p>
+                    <a href="#shop" class="category-link">تسوقي <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="best-sellers" id="shop">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">الأكثر مبيعاً</p>
+                <h2 class="section-title playfair">منتجاتنا المفضلة</h2>
+            </div>
+            <div class="shop-filters">
+                <div class="filter-left">
+                    <button class="filter-btn active" data-filter="all">الكل</button>
+                    <button class="filter-btn" data-filter="lipstick">أحمر الشفاه</button>
+                    <button class="filter-btn" data-filter="foundation">كريم أساس</button>
+                    <button class="filter-btn" data-filter="eyeshadow">أظلال</button>
+                    <button class="filter-btn" data-filter="mascara">ماسكارا</button>
+                    <button class="filter-btn" data-filter="blush">بلاشر</button>
+                    <button class="filter-btn" data-filter="powder">بودرة</button>
+                    <button class="filter-btn" data-filter="eyeliner">آي لينر</button>
+                    <button class="filter-btn" data-filter="bronzer">برونزر</button>
+                </div>
+
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <section class="banner">
+        <div class="container">
+            <div class="banner-content">
+                <p class="banner-tagline">مجموعة جديدة</p>
+                <h2 class="banner-title playfair">تكتشفي الجمال داخلك</h2>
+                <p class="banner-text">مستحضرات تجميل مصممة خصيصاً لكي تبرزي جمالك الطبيعي وتمنحك الثقة الكاملة</p>
+                <a href="#shop" class="btn btn-white">
+                    <span>تكتشفي المجموعة</span>
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="new-arrivals">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">جديدنا</p>
+                <h2 class="section-title playfair">وصل حديثاً</h2>
+            </div>
+            <div class="products-grid" id="newArrivalsGrid"></div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">آراء عملائنا</p>
+                <h2 class="section-title playfair">ماذا يقولن عنا</h2>
+            </div>
+            <div class="testimonials-carousel">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"منتجات رائعة جداً والجودة عالية! التوصيل كان سريع والعاملين محترمين جداً."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">س</div>
+                        <div class="author-info">
+                            <h5>سارة محمد</h5>
+                            <span>القاهرة</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"أحب Glowora! المنتجات أصلية وآمنة للبشرة الحساسة. أنا عميلة دائمة الآن!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">م</div>
+                        <div class="author-info">
+                            <h5>مريم أحمد</h5>
+                            <span>الإسكندرية</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="testimonial-text">"سعر مناسب وجودة لا تضاهي! أنصح الجميع بتجربة Glowora Beauty."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">ن</div>
+                        <div class="author-info">
+                            <h5>نورا علي</h5>
+                            <span>الجيزة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-preview" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="section-subtitle">عن Glowora</p>
+                    <h2 class="section-title playfair">قصتنا في الجمال</h2>
+                    <p class="about-description">في Glowora Beauty، نؤمن بأن الجمال هو عبارة عن الثقة الداخلية التي تظهرها كل امرأة. نسعى لتقديم أفضل مستحضرات التجميل الفاخرة بجودة عالمية وبأسعار معقولة، لأن كل امرأة تستحق أن تتألق.</p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">500+</span>
+                            <span class="stat-label">منتج</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">10K+</span>
+                            <span class="stat-label">عميلة سعيدة</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">4.9</span>
+                            <span class="stat-label">تقييم</span>
+                        </div>
+                    </div>
+                    <a href="#about" class="btn btn-primary">
+                        <span>اقرأي المزيد</span>
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+                <div class="about-images">
+                    <div class="about-img-1"></div>
+                    <div class="about-img-2"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-subtitle">تواصلي معنا</p>
+                <h2 class="section-title playfair">نحن هنا لمساعدتك</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>العنوان</h4>
+                            <p>القاهرة، مصر</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>البريد الإلكتروني</h4>
+                            <p>info@glowora.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>أوقات العمل</h4>
+                            <p>٩ ص - ٩ م كل يوم</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; justify-content: center; padding: 40px;">
+                    <a href="https://wa.me/201553937300" target="_blank" class="btn btn-primary" style="padding: 25px 50px; font-size: 1.2rem; gap: 15px;">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>تواصلي معنا الآن</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/201553937300" target="_blank" class="whatsapp-btn">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-sparkles"></i>
+                        <span>Glowora</span>
+                    </div>
+                    <p>نؤمن بأن كل امرأة تستحق أن تتألق بثقتها وجمالها الطبيعي.</p>
+                    <div class="payment-methods">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>التسوق</h4>
+                    <ul>
+                        <li><a href="#shop">جميع المنتجات</a></li>
+                        <li><a href="#shop">الأكثر مبيعاً</a></li>
+                        <li><a href="#shop">جديدنا</a></li>
+                        <li><a href="#shop">العروض</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>عن Glowora</h4>
+                    <ul>
+                        <li><a href="#about">قصتنا</a></li>
+                        <li><a href="#contact">تواصلي معنا</a></li>
+                        <li><a href="#">سياسة الخصوصية</a></li>
+                        <li><a href="#">الشروط والأحكام</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>خدمة العملاء</h4>
+                    <ul>
+                        <li><a href="#">الأسئلة الشائعة</a></li>
+                        <li><a href="#">سياسة الإرجاع</a></li>
+                        <li><a href="#">الشحن والتوصيل</a></li>
+                        <li><a href="#">تتبع الطلب</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Glowora Beauty. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-overlay" id="cartOverlay"></div>
+        <div class="cart-panel">
+            <div class="cart-header">
+                <h3>سلة التسوق</h3>
+                <button class="cart-close" id="cartClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-footer">
+                <div class="cart-subtotal">
+                    <span>المجموع الفرعي</span>
+                    <span class="cart-total-price" id="cartTotalPrice">0 ج.م</span>
+                </div>
+                <button class="btn btn-primary btn-full" id="checkoutBtn">
+                    <span>إتمام الشراء</span>
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="product-modal" id="productModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <div class="wishlist-sidebar" id="wishlistSidebar">
+        <div class="wishlist-overlay" id="wishlistOverlay"></div>
+        <div class="wishlist-panel">
+            <div class="wishlist-header">
+                <h3>قائمة المفضلة</h3>
+                <button class="wishlist-close" id="wishlistClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="wishlist-items" id="wishlistItems"></div>
+        </div>
+    </div>
+
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-overlay" id="checkoutOverlay"></div>
+        <div class="checkout-panel">
+            <div class="checkout-header">
+                <h3>إتمام الشراء</h3>
+                <button class="checkout-close" id="checkoutClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="checkout-body">
+                <div class="checkout-summary">
+                    <h4>ملخص الطلب</h4>
+                    <div class="checkout-items" id="checkoutItems"></div>
+                    <div class="checkout-total">
+                        <span>المجموع الكلّي</span>
+                        <span id="checkoutTotalPrice">0 ج.م</span>
+                    </div>
+                </div>
+                <form class="checkout-form" id="checkoutForm">
+                    <h4>معلومات التوصيل</h4>
+                    <div class="form-group">
+                        <label for="checkoutName">الاسم الكامل</label>
+                        <input type="text" id="checkoutName" placeholder="أدخلي اسمك الكامل" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkoutPhone">رقم الهاتف</label>
+                        <input type="tel" id="checkoutPhone" placeholder="أدخلي رقم هاتفك" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkoutAddress">العنوان</label>
+                        <textarea id="checkoutAddress" placeholder="أدخلي عنوان التوصيل بالتفصيل" rows="3" required></textarea>
+                    </div>
+                    <h4>طريقة الدفع</h4>
+                    <div class="payment-methods">
+                        <label class="payment-method">
+                            <input type="radio" name="payment" value="cash" checked>
+                            <div class="payment-option">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>الدفع عند الاستلام (نقدي)</span>
+                            </div>
+                        </label>
+                        <label class="payment-method">
+                            <input type="radio" name="payment" value="card">
+                            <div class="payment-option">
+                                <i class="fas fa-credit-card"></i>
+                                <span>بطاقة ائتمان / خصم</span>
+                            </div>
+                        </label>
+                        <label class="payment-method">
+                            <input type="radio" name="payment" value="wallet">
+                            <div class="payment-option">
+                                <i class="fas fa-wallet"></i>
+                                <span>محفظة إلكترونية</span>
+                            </div>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <span>تأكيد الطلب</span>
+                        <i class="fas fa-check"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="order-history-modal" id="orderHistoryModal">
+        <div class="order-history-overlay" id="orderHistoryOverlay"></div>
+        <div class="order-history-panel">
+            <div class="order-history-header">
+                <h3>تاريخ الطلبات</h3>
+                <button class="order-history-close" id="orderHistoryClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="order-history-body" id="orderHistoryBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
